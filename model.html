@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+            <label for="inputField" id="inputLabel">จำนวนเจลแอลกอฮอล์ที่ต้องการ</label><br>
+            <input type="number" id="inputField" placeholder=""> <label>(มิลลิลิตร)</label>
+            <button id="submit">คำนวณ</button>
+            <ol>
+                <li><span class="carbopol">carbopol 940</span> <span class="gram"><span id="Cg"></span>กรัม</span> ผสมกับ <span class="water">น้ำสะอาด</span> <span class="mil"><span id="Wm"></span>มล.</span></li>
+                <li>เติม <span class="Ethanal">Ethanal 95%</span> <span class="mil"><span id="Em"></span>มล.</span> และเติม <span class="Glycerin">Glycerin</span> <span class="gram"><span id="Gg"></span>กรัม</span></li>
+                <li>เติม <span class="TEA">TEA (Triethanolamine 99%)</span> <span class="gram"><span id="Tg"></span>กรัม</span> <span class="lastText">*คนให้เข้ากันจนเป็นเนื้อเจล*</span></li>
+            </ol>
+    </div>
+</body>
+</html>
+
+<script>
+    const inputField = document.getElementById('inputField');
+    
+    document.getElementById('submit').onclick = function() {
+        const inputValue = parseFloat(inputField.value) || 0;
+        
+        const Cg = inputValue * 0.003;
+        const Wm = inputValue / 3.9;
+        const Em = inputValue / 1.35;
+        const Gg = inputValue / 55.55;
+        const Tg = inputValue * 0.003;
+
+        document.getElementById('Cg').innerText = Cg.toFixed(2);
+        document.getElementById('Wm').innerText = Wm.toFixed(2);
+        document.getElementById('Em').innerText = Em.toFixed(2);
+        document.getElementById('Gg').innerText = Gg.toFixed(2);
+        document.getElementById('Tg').innerText = Tg.toFixed(2);
+    }
+</script>
+
+<style> 
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 36px;
+        padding: 20px;
+    }
+
+    .container {
+        justify-content: center;
+    }
+
+    #inputField {
+        width: 300px;
+        height: 50px;
+        font-size: 36px;
+    }
+
+    #submit {
+        width: 150px;
+        height: 50px;
+        font-size: 36px;
+    }
+
+    .carbopol, .water, .Ethanal, .Glycerin, .TEA {
+        color: blue;
+    }
+
+    .mil, .gram, .lastText {
+        color: red;
+    }
+</style>
